@@ -1,0 +1,85 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Global Tax & Compliance API",
+    "description": "Enterprise-ready Global Tax Calculation API supporting US (Zip Code), KR (VAT), and JP (Consumption Tax with intelligent item classification). High-speed zero-latency architecture optimized for RapidAPI.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "API Support",
+      "email": "support@your-domain.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://your-project-id.supabase.co/functions/v1",
+      "description": "Production Server (Supabase Edge Functions)"
+    }
+  ],
+  "paths": {
+    "/tax-calculate": {
+      "post": {
+        "summary": "Calculate Global Tax",
+        "description": "Calculates tax based on country code and amount. Supports product name classification for Japan.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "country_code": { "type": "string", "example": "US", "description": "ISO 3166-1 alpha-2 country code (US, KR, JP)" },
+                  "amount": { "type": "number", "example": 100.0, "description": "Base amount to calculate tax on" },
+                  "zip_code": { "type": "string", "example": "90210", "description": "Required for US requests" },
+                  "item_name": { "type": "string", "example": "Mineral Water", "description": "Optional for JP requests: used for reduced tax rate classification" },
+                  "is_dining_out": { "type": "boolean", "example": false, "description": "Optional for JP requests: if true, applies standard rate" }
+                },
+                "required": ["country_code", "amount"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully calculated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "country_code": { "type": "string" },
+                    "calculation": {
+                      "type": "object",
+                      "properties": {
+                        "base_amount": { "type": "number" },
+                        "tax_rate": { "type": "number" },
+                        "tax_amount": { "type": "number" },
+                        "total_amount": { "type": "number" }
+                      }
+                    },
+                    "metadata": {
+                      "type": "object",
+                      "properties": {
+                        "tax_name": { "type": "string" },
+                        "last_updated": { "type": "string", "format": "date" },
+                        "classification_reason": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "rapidApiKey": {
+        "type": "apiKey",
+        "name": "X-RapidAPI-Key",
+        "in": "header"
+      }
+    }
+  }
+}
