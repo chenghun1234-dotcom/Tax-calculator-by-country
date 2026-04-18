@@ -11,7 +11,7 @@
   },
   "servers": [
     {
-      "url": "https://your-project-id.supabase.co/functions/v1",
+      "url": "https://scyahppjwkzmuhtriywv.supabase.co/functions/v1",
       "description": "Production Server (Supabase Edge Functions)"
     }
   ],
